@@ -364,7 +364,8 @@
     if (!schluessel) { $('meldung').textContent = 'In diesem Link fehlt der geheime Schlüssel.'; return; }
     for (;;) {
       try {
-        if (!document.hidden) await aktualisieren();
+        /* Das erste Mal immer laden, auch in einem Hintergrund-Tab. Danach nur, wenn jemand hinsieht. */
+        if (!document.hidden || !fotos.length) await aktualisieren();
         await warte(ABFRAGE_MS);
       } catch (e) {
         if (e.message === 'Kein Zugriff.') { $('meldung').textContent = 'Dieser Link ist nicht gültig.'; return; }
