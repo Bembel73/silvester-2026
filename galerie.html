@@ -15,12 +15,14 @@
   header { padding: 40px 20px 24px; text-align: center; text-shadow: 0 0 6px #0b1030, 0 0 3px #0b1030; }
   h1 { font: 400 36px/1.15 Georgia, serif; margin: 0 0 8px; }
   #meldung { margin: 0; color: #dfe2f5; }
+  #diashow { display: inline-block; margin-top: 16px; padding: 12px 22px; border: 2px solid #f2c14e; border-radius: 12px; background: #141a45; color: #f9dd94; font-weight: 600; text-decoration: none; text-shadow: none; }
+  #diashow[hidden] { display: none; }
   #gitter { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(30vw, 210px), 1fr)); gap: 6px; max-width: 1300px; margin: 0 auto; padding: 0 6px 260px; }
   .kachel { position: relative; aspect-ratio: 1; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: #2a3163; cursor: pointer; }
   .kachel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .kachel span { position: absolute; right: 5px; bottom: 5px; padding: 1px 8px; border-radius: 10px; background: #f2c14e; color: #141a3a; font-size: 13px; font-weight: 600; }
   .kachel span:empty { display: none; }
-  button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #6cc6ff; outline-offset: 2px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #6cc6ff; outline-offset: 2px; }
   dialog { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0b1030; color: #fff; overflow-y: auto; }
   #buehne { position: relative; height: 62vh; height: 62dvh; background: #050814; }
   #gross { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -81,6 +83,7 @@
 <header>
   <h1>Silvester 2026</h1>
   <p id="meldung" role="status">Fotos werden geladen …</p>
+  <a id="diashow" hidden>▶ Diashow starten</a>
 </header>
 <main id="gitter"></main>
 
@@ -170,6 +173,8 @@
       k.lastElementChild.textContent = anzahl ? '💬 ' + anzahl : '';
       k.setAttribute('aria-label', `${beschreibe(foto)}, ${anzahl} ${anzahl === 1 ? 'Kommentar' : 'Kommentare'}`);
     });
+    $('diashow').href = 'diashow.html?galerie#' + schluessel;
+    $('diashow').hidden = !fotos.length;
     $('meldung').textContent = fotos.length
       ? `${fotos.length} ${fotos.length === 1 ? 'Foto' : 'Fotos'}. Tippt auf ein Bild, um es groß zu sehen und zu kommentieren.`
       : 'Hier sind noch keine Fotos.';
